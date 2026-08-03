@@ -1,0 +1,335 @@
+{
+  "experiment_key": "checkout_button_v2",
+  "verdict": "SHIP",
+  "headline": "Ship it. Conversion up +11.9% with no guardrail regression.",
+  "rationale": [
+    "Health: SRM check passed (p=0.289); randomization looks sound.",
+    "Primary (conversion): +11.9% relative (+0.88pp), 95% CI [+0.35, +1.40]pp, p=0.0011.",
+    "Guardrail (revenue/user): +11.2% (p=0.0031); no significant regression.",
+    "Bayesian: P(treatment better) = 99.9%, expected loss if shipped = 0.000pp."
+  ],
+  "analysis": {
+    "experiment_key": "checkout_button_v2",
+    "name": "New checkout button",
+    "hypothesis": "A higher-contrast checkout button increases purchase conversion without hurting revenue per user.",
+    "primary_metric": "conversion",
+    "guardrail_metrics": [
+      "revenue_per_user"
+    ],
+    "n": {
+      "control": 19894,
+      "treatment": 20106
+    },
+    "health": {
+      "srm": {
+        "passed": true,
+        "p_value": 0.2891445993278162,
+        "chi_square": 1.1236,
+        "observed": {
+          "control": 19894,
+          "treatment": 20106
+        },
+        "expected": {
+          "control": 20000.0,
+          "treatment": 20000.0
+        },
+        "message": "OK \u2014 observed split consistent with intended (p=0.289)."
+      }
+    },
+    "frequentist": {
+      "conversion": {
+        "metric": "conversion",
+        "test": "two_proportion_ztest",
+        "control_mean": 0.07343922790791194,
+        "treatment_mean": 0.08221426439868695,
+        "abs_effect": 0.008775036490775018,
+        "rel_effect": 0.11948704719197686,
+        "ci_low": 0.003525666224584302,
+        "ci_high": 0.014024406756965733,
+        "p_value": 0.001056579310075763,
+        "significant": true,
+        "n_control": 19894,
+        "n_treatment": 20106
+      },
+      "revenue_per_user": {
+        "metric": "revenue_per_user",
+        "test": "welch_ttest",
+        "control_mean": 4.272265659451714,
+        "treatment_mean": 4.749804154735659,
+        "abs_effect": 0.47753849528394543,
+        "rel_effect": 0.11177640468763146,
+        "ci_low": 0.16109180615334578,
+        "ci_high": 0.7939851844145451,
+        "p_value": 0.0031002259644292806,
+        "significant": true,
+        "n_control": 19894,
+        "n_treatment": 20106
+      }
+    },
+    "cuped": {
+      "theta": 0.4218122828046123,
+      "correlation": 0.32106713022360567,
+      "variance_reduction": 0.10308410211002261,
+      "unadjusted": {
+        "metric": "revenue_per_user",
+        "test": "welch_ttest",
+        "control_mean": 4.272265659451714,
+        "treatment_mean": 4.749804154735659,
+        "abs_effect": 0.47753849528394543,
+        "rel_effect": 0.11177640468763146,
+        "ci_low": 0.16109180615334578,
+        "ci_high": 0.7939851844145451,
+        "p_value": 0.0031002259644292806,
+        "significant": true,
+        "n_control": 19894,
+        "n_treatment": 20106
+      },
+      "adjusted": {
+        "metric": "revenue_per_user_cuped",
+        "test": "welch_ttest",
+        "control_mean": 4.274615570975983,
+        "treatment_mean": 4.747479020951525,
+        "abs_effect": 0.4728634499755424,
+        "rel_effect": 0.1106212809372184,
+        "ci_low": 0.17316762079396286,
+        "ci_high": 0.772559279157122,
+        "p_value": 0.0019858356676494345,
+        "significant": true,
+        "n_control": 19894,
+        "n_treatment": 20106
+      }
+    },
+    "bayesian": {
+      "control_rate": 0.07348538809359403,
+      "treatment_rate": 0.0822638686936902,
+      "prob_treatment_better": 0.99947,
+      "expected_uplift": 0.008778480600096165,
+      "lift_ci_low": 0.00352760622861421,
+      "lift_ci_high": 0.01401631211130402,
+      "expected_loss_ship": 3.817283836182219e-07,
+      "expected_loss_keep": 0.008778862328479783
+    },
+    "multiple_testing": {
+      "metrics": [
+        "conversion",
+        "revenue_per_user"
+      ],
+      "method": "benjamini_hochberg",
+      "adjusted": [
+        0.002113158620151526,
+        0.0031002259644292806
+      ],
+      "reject": [
+        true,
+        true
+      ]
+    }
+  },
+  "sequential_over_time": {
+    "experiment_key": "checkout_button_v2",
+    "tau2": 0.0001,
+    "first_reject_look": 9,
+    "looks": [
+      {
+        "look": 1,
+        "n": 2000,
+        "ts": "2026-01-05T17:02:00.704631",
+        "delta": 0.00040010242622111336,
+        "p_value": 1.0,
+        "ci_low": -0.04209664555632078,
+        "ci_high": 0.04289685040876301,
+        "reject": false
+      },
+      {
+        "look": 2,
+        "n": 4000,
+        "ts": "2026-01-06T10:09:43.880818",
+        "delta": 0.006632537235516073,
+        "p_value": 1.0,
+        "ci_low": -0.018058023112391665,
+        "ci_high": 0.03132309758342381,
+        "reject": false
+      },
+      {
+        "look": 3,
+        "n": 6000,
+        "ts": "2026-01-07T02:52:30.433838",
+        "delta": 0.012695384114869798,
+        "p_value": 0.5490291328835286,
+        "ci_low": -0.005575003485173643,
+        "ci_high": 0.03096577171491324,
+        "reject": false
+      },
+      {
+        "look": 4,
+        "n": 8000,
+        "ts": "2026-01-07T20:12:44.496160",
+        "delta": 0.009704993886175114,
+        "p_value": 0.5490291328835286,
+        "ci_low": -0.0053675756023902135,
+        "ci_high": 0.024777563374740443,
+        "reject": false
+      },
+      {
+        "look": 5,
+        "n": 10000,
+        "ts": "2026-01-08T13:04:10.702580",
+        "delta": 0.01027808657797541,
+        "p_value": 0.49329082974513444,
+        "ci_low": -0.0024268000286502105,
+        "ci_high": 0.02298297318460103,
+        "reject": false
+      },
+      {
+        "look": 6,
+        "n": 12000,
+        "ts": "2026-01-09T05:54:02.567071",
+        "delta": 0.01009499465473808,
+        "p_value": 0.39739939551675574,
+        "ci_low": -0.0011329741207179288,
+        "ci_high": 0.02132296343019409,
+        "reject": false
+      },
+      {
+        "look": 7,
+        "n": 14000,
+        "ts": "2026-01-09T22:32:32.987428",
+        "delta": 0.011029410264002615,
+        "p_value": 0.1942785886823969,
+        "ci_low": 0.0009898715943310373,
+        "ci_high": 0.02106894893367419,
+        "reject": false
+      },
+      {
+        "look": 8,
+        "n": 16000,
+        "ts": "2026-01-10T15:34:22.772302",
+        "delta": 0.01077084739266608,
+        "p_value": 0.1561168117277692,
+        "ci_low": 0.0015774302728094967,
+        "ci_high": 0.019964264512522666,
+        "reject": false
+      },
+      {
+        "look": 9,
+        "n": 18000,
+        "ts": "2026-01-11T08:30:50.662872",
+        "delta": 0.012516702012636896,
+        "p_value": 0.035072528020278125,
+        "ci_low": 0.0040457893307580695,
+        "ci_high": 0.020987614694515724,
+        "reject": true
+      },
+      {
+        "look": 10,
+        "n": 20000,
+        "ts": "2026-01-12T00:49:58.400232",
+        "delta": 0.013030238916514211,
+        "p_value": 0.013647710892732853,
+        "ci_low": 0.005169079895590211,
+        "ci_high": 0.02089139793743821,
+        "reject": true
+      },
+      {
+        "look": 11,
+        "n": 22000,
+        "ts": "2026-01-12T17:26:18.429032",
+        "delta": 0.013348970863322651,
+        "p_value": 0.005386566346582015,
+        "ci_low": 0.006034443387044713,
+        "ci_high": 0.02066349833960059,
+        "reject": true
+      },
+      {
+        "look": 12,
+        "n": 24000,
+        "ts": "2026-01-13T09:56:14.267094",
+        "delta": 0.012734142699376741,
+        "p_value": 0.005386566346582015,
+        "ci_low": 0.005793410620135228,
+        "ci_high": 0.019674874778618255,
+        "reject": true
+      },
+      {
+        "look": 13,
+        "n": 26000,
+        "ts": "2026-01-14T02:56:25.550491",
+        "delta": 0.011943751914897327,
+        "p_value": 0.005386566346582015,
+        "ci_low": 0.00528682455698508,
+        "ci_high": 0.018600679272809575,
+        "reject": true
+      },
+      {
+        "look": 14,
+        "n": 28000,
+        "ts": "2026-01-14T19:01:02.641393",
+        "delta": 0.010865637606291667,
+        "p_value": 0.005386566346582015,
+        "ci_low": 0.004529752388718665,
+        "ci_high": 0.017201522823864668,
+        "reject": true
+      },
+      {
+        "look": 15,
+        "n": 30000,
+        "ts": "2026-01-15T11:45:32.019004",
+        "delta": 0.009830140174524271,
+        "p_value": 0.005386566346582015,
+        "ci_low": 0.003758906792698858,
+        "ci_high": 0.015901373556349685,
+        "reject": true
+      },
+      {
+        "look": 16,
+        "n": 32000,
+        "ts": "2026-01-16T04:30:40.052134",
+        "delta": 0.010359199494029095,
+        "p_value": 0.005386566346582015,
+        "ci_low": 0.004514401458283847,
+        "ci_high": 0.016203997529774344,
+        "reject": true
+      },
+      {
+        "look": 17,
+        "n": 34000,
+        "ts": "2026-01-16T21:15:04.250664",
+        "delta": 0.010257836863038203,
+        "p_value": 0.005386566346582015,
+        "ci_low": 0.0046487198184252945,
+        "ci_high": 0.01586695390765111,
+        "reject": true
+      },
+      {
+        "look": 18,
+        "n": 36000,
+        "ts": "2026-01-17T13:34:46.464225",
+        "delta": 0.010315827473179925,
+        "p_value": 0.005386566346582015,
+        "ci_low": 0.0049118136102138995,
+        "ci_high": 0.01571984133614595,
+        "reject": true
+      },
+      {
+        "look": 19,
+        "n": 38000,
+        "ts": "2026-01-18T06:48:20.433625",
+        "delta": 0.008818702027973899,
+        "p_value": 0.005386566346582015,
+        "ci_low": 0.0036071089830018747,
+        "ci_high": 0.014030295072945922,
+        "reject": true
+      },
+      {
+        "look": 20,
+        "n": 40000,
+        "ts": "2026-01-18T23:59:47.779656",
+        "delta": 0.008775036490775018,
+        "p_value": 0.005386566346582015,
+        "ci_low": 0.003747821604088309,
+        "ci_high": 0.013802251377461727,
+        "reject": true
+      }
+    ]
+  }
+}

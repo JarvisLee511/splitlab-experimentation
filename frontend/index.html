@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SplitLab — Experimentation Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar: experiment list -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">A/B</div>
+      <div>
+        <div class="brand-name">SplitLab</div>
+        <div class="brand-sub">Experimentation platform</div>
+      </div>
+    </div>
+    <div class="sidebar-label">Experiments</div>
+    <div id="experiment-list" class="experiment-list"></div>
+    <div class="sidebar-foot">
+      <span class="mono" id="footer-count">—</span> experiments · engine validated
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="exp-name">Loading…</h1>
+        <p id="exp-hypothesis" class="hypothesis"></p>
+      </div>
+      <div class="topbar-meta">
+        <span class="tag" id="exp-status">—</span>
+        <span class="tag ghost mono" id="exp-n">—</span>
+      </div>
+    </header>
+
+    <!-- Decision banner -->
+    <section id="decision" class="decision"></section>
+
+    <!-- Scorecard -->
+    <section class="grid grid-2">
+      <div class="panel" id="card-conversion"></div>
+      <div class="panel" id="card-revenue"></div>
+    </section>
+
+    <!-- Sequential + Bayesian -->
+    <section class="grid grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Sequential test <span class="mono-tag">mSPRT</span></h2>
+          <p class="panel-sub">Always-valid confidence sequence on the absolute lift — safe to peek at any time.</p>
+        </div>
+        <div id="sequential-chart"></div>
+        <div id="sequential-note" class="foot-note"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Bayesian view</h2>
+          <p class="panel-sub">Posterior comparison of conversion rates, Beta-Binomial.</p>
+        </div>
+        <div id="bayes-body"></div>
+      </div>
+    </section>
+
+    <!-- Funnel + Segments -->
+    <section class="grid grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Conversion funnel</h2>
+          <p class="panel-sub">Where each arm advances — localizes the effect to a step.</p>
+        </div>
+        <div id="funnel-body"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Segments <span class="mono-tag" id="seg-dim">device</span></h2>
+          <p class="panel-sub">Heterogeneous treatment effect by segment.</p>
+        </div>
+        <div id="segments-body"></div>
+      </div>
+    </section>
+
+    <!-- Engine validation -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Engine validation <span class="mono-tag">Monte Carlo</span></h2>
+        <p class="panel-sub">Does the engine's error control actually hold? Verified over 1,000 simulated experiments with known ground truth.</p>
+      </div>
+      <div id="validation-body" class="validation-grid"></div>
+    </section>
+
+    <footer class="page-foot">
+      SplitLab · self-built experimentation platform · FastAPI + DuckDB · frequentist · Bayesian · sequential · CUPED
+    </footer>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

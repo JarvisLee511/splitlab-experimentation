@@ -1,0 +1,44 @@
+{
+  "experiment": "cookie_cats_gate_30_vs_40",
+  "n_players": 90189,
+  "control": "gate_30",
+  "treatment": "gate_40",
+  "srm": {
+    "passed": true,
+    "p_value": 0.008607987810836262,
+    "counts": {
+      "gate_40": 45489,
+      "gate_30": 44700
+    }
+  },
+  "metrics": {
+    "retention_1": {
+      "metric": "retention_1",
+      "control_rate": 0.4481879194630872,
+      "treatment_rate": 0.44228274967574577,
+      "abs_effect": -0.005905169787341458,
+      "rel_effect": -0.01317565585974659,
+      "ci": [
+        -0.012392439449445217,
+        0.0005820998747623016
+      ],
+      "p_value": 0.07440965529691913,
+      "significant": false,
+      "prob_treatment_better": 0.037055
+    },
+    "retention_7": {
+      "metric": "retention_7",
+      "control_rate": 0.19020134228187918,
+      "treatment_rate": 0.18200004396667327,
+      "abs_effect": -0.008201298315205913,
+      "rel_effect": -0.043119034896460164,
+      "ci": [
+        -0.013281552418885545,
+        -0.0031210442115262808
+      ],
+      "p_value": 0.001554249975614329,
+      "significant": true,
+      "prob_treatment_better": 0.00084
+    }
+  }
+}

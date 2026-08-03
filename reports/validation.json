@@ -1,0 +1,30 @@
+{
+  "aa": {
+    "reps": 1000,
+    "n": 40000,
+    "effect": 0.0,
+    "true_lift": 0.0,
+    "reject_rate": 0.053,
+    "ci_coverage": 0.947,
+    "alpha": 0.05
+  },
+  "ab": {
+    "reps": 1000,
+    "n": 40000,
+    "effect": 0.25,
+    "true_lift": 0.007482496717531165,
+    "reject_rate": 0.797,
+    "ci_coverage": 0.941,
+    "alpha": 0.05
+  },
+  "sequential": {
+    "reps": 1000,
+    "n": 40000,
+    "n_looks": 10,
+    "alpha": 0.05,
+    "tau2": 0.0001,
+    "naive_peeking_fp_rate": 0.195,
+    "msprt_fp_rate": 0.009
+  },
+  "runtime_s": 35.7
+}
