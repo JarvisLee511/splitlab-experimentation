@@ -126,7 +126,7 @@ def main() -> None:
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=1000)
-    ap.add_argument("--n", type=int, default=20000)
+    ap.add_argument("--n", type=int, default=40000)  # the published reports/validation.json run
     ap.add_argument("--effect", type=float, default=0.25)
     ap.add_argument("--alpha", type=float, default=0.05)
     ap.add_argument("--looks", type=int, default=10)

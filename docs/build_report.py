@@ -250,16 +250,13 @@ engine is validated against known ground truth: {pct(V['aa']['reject_rate'])} A/
 false-positive rate, {pct(V['aa']['ci_coverage'])} interval coverage, and peeking
 controlled from {pct(V['sequential']['naive_peeking_fp_rate'])} down to
 {pct(V['sequential']['msprt_fp_rate'])}.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FBFAF6'/%3E%3Crect x='6' y='9' width='9' height='15' fill='%231B1B1A'/%3E%3Crect x='17' y='13' width='9' height='11' fill='%23A6300E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* macrostructure: 04-stat-led  ·  style recipe: tufte-dataink
-   pre-emit critique: P5 H5 E5 S5 R5 V5
-   Portfolio structures already spent: bento-grid, long-document, narrative-workflow,
-   split-studio, map-diagram, ecosystem-index, banded-dossier. This one is new.
-   No motion anywhere on purpose: tufte-dataink specifies a page meant to be read
-   still, which outranks the stat-led number-tick reveal. */
+/* One number leads the page and the evidence follows, Tufte-style: data ink first,
+   no motion anywhere, because the page is meant to be read still. */
 :root{{
   --ground:#FBFAF6;      /* warm paper */
   --ink:#1B1B1A;
